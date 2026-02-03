@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<body style="margin:0; display:flex; justify-content:center; align-items:center; height:100vh; background:#ffffff;">
+<svg width="150" height="150">
+  <circle cx="75" cy="75" r="60" stroke="#e6e6e6" stroke-width="12" fill="none"/>
+  <circle id="progress" cx="75" cy="75" r="60" stroke="#4CAF50" stroke-width="12" fill="none"
+    stroke-linecap="round"
+    transform="rotate(-90 75 75)"
+    stroke-dasharray="377"
+    stroke-dashoffset="377"/>
+</svg>
+
+<script>
+  function updateProgress(value) {
+    const circle = document.getElementById("progress");
+    const max = 377; // circumference
+    const offset = max - (max * value);
+    circle.style.strokeDashoffset = offset;
+  }
+
+  window.addEventListener("message", function(event) {
+    updateProgress(event.data);
+  });
+</script>
+</body>
+</html>
